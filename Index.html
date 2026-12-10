@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משחק מספרים</title>
+<style>
+body{font-family:sans-serif;text-align:center;padding:30px 10px;margin:0}
+#num{font-size:30vw;font-weight:bold;margin:20px 0}
+button{font-size:24px;padding:16px 30px}
+</style>
+</head>
+<body>
+<h2>משחק מספרים</h2>
+<div id="msg">מחכים להתחלה...</div>
+<div id="num"></div>
+<button id="go">קבל מספר</button>
+<script>
+var numEl=document.getElementById('num'),msg=document.getElementById('msg'),go=document.getElementById('go');
+function show(n){numEl.textContent=n;msg.textContent='המספר שלך:';go.hidden=true;}
+try{var s=localStorage.getItem('myNumber');if(s)show(s);}catch(e){}
+go.onclick=function(){
+  var n=Math.floor(Math.random()*100)+1;
+  try{localStorage.setItem('myNumber',n);}catch(e){}
+  show(n);
+};
+</script>
+</body>
+</html>
